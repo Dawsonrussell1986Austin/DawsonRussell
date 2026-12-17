@@ -1,5 +1,5 @@
 import { Header, Footer } from "@/components/field-notes/Chrome";
-export const metadata = { title: "Privacy" };
+export const metadata = { title: "Privacy", alternates: { canonical: "/privacy" } };
 export default function Privacy() {
   return (
     <div className="field-site">

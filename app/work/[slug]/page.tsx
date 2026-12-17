@@ -20,11 +20,14 @@ export async function generateMetadata({
   return {
     title: c.title + " — " + c.client,
     description: c.excerpt,
+    twitter: {card: "summary_large_image", title: c.title + " — " + c.client, description: c.excerpt, images: ["/api/og?slug=" + c.slug]},
     openGraph: {
+      url: "/work/" + slug,
       title: c.title + " — " + c.client,
       description: c.excerpt,
       images: ["/api/og?slug=" + c.slug],
     },
+    alternates: { canonical: "/work/" + slug },
   };
 }
 

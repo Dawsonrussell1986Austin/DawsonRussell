@@ -4,6 +4,7 @@ import { notes } from "@/lib/notes";
 export const metadata = {
   title: "Field Notes",
   description: "Practical notes on AI, agency work, and creating things.",
+  alternates: { canonical: "/notes" },
 };
 export default function Notes() {
   return (

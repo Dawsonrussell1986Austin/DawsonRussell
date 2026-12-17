@@ -5,6 +5,7 @@ import { caseStudies } from "@/lib/work";
 export const metadata = {
   title: "Films & work",
   description: "Selected films and creative work by Dawson Russell.",
+  alternates: { canonical: "/studio" },
 };
 
 export default function StudioPage() {

@@ -3,23 +3,28 @@ import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dawsonrussell.com'),
+  metadataBase: new URL('https://www.dawsonrussell.com'),
   title: {
     default: 'Dawson Russell',
     template: '%s · Dawson Russell',
   },
   description:
     'I run RaiseLaunch, build apps, and make films in Austin, Texas.',
+  alternates: { canonical: 'https://www.dawsonrussell.com/' },
+  authors: [{name:'Dawson Russell',url:'https://www.dawsonrussell.com/about'}],
+  robots: {index:true,follow:true,'max-image-preview':'large'},
   openGraph: {
+    images: [{url:'/headshot.jpg',alt:'Dawson Russell'}],
     title: 'Dawson Russell',
     description:
       'Agency owner, app builder, and filmmaker based in Austin, Texas.',
     type: 'website',
-    url: 'https://dawsonrussell.com',
+    url: 'https://www.dawsonrussell.com/',
     siteName: 'Dawson Russell',
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/headshot.jpg'],
     title: 'Dawson Russell',
     description: 'Agency owner, app builder, and filmmaker based in Austin, Texas.',
   },

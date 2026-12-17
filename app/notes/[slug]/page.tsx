@@ -13,7 +13,13 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const n = notes.find((n) => n.slug === slug);
-  return { title: n?.title, description: n?.lede };
+  return {
+    title: n?.title,
+    description: n?.lede,
+    openGraph: { type: "article", title: n?.title, description: n?.lede, url: "/notes/" + slug, images: ["/headshot.jpg"] },
+    twitter: { card: "summary_large_image", title: n?.title, description: n?.lede, images: ["/headshot.jpg"] },
+    alternates: { canonical: "/notes/" + slug },
+  };
 }
 export default async function Note({
   params,
@@ -23,11 +29,23 @@ export default async function Note({
   const { slug } = await params;
   const n = notes.find((n) => n.slug === slug);
   if (!n) notFound();
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: n.title,
+    description: n.lede,
+    articleSection: n.category,
+    author: { "@type": "Person", name: "Dawson Russell", url: "https://www.dawsonrussell.com/" },
+    publisher: { "@type": "Person", name: "Dawson Russell", url: "https://www.dawsonrussell.com/" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": "https://www.dawsonrussell.com/notes/" + slug },
+    url: "https://www.dawsonrussell.com/notes/" + slug,
+  };
   return (
     <div className="field-site">
       <div className="fn-shell">
         <Header />
         <main className="article">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
           <Link className="text-link" href="/notes">
             ← All field notes
           </Link>

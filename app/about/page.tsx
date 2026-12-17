@@ -4,6 +4,7 @@ export const metadata = {
   title: "About",
   description:
     "Dawson Russell: agency owner, builder, and creator based in Austin, Texas.",
+  alternates: { canonical: "/about" },
 };
 export default function About() {
   return (
