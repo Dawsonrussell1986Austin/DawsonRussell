@@ -1,8 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Header, Footer } from "@/components/field-notes/Chrome";
+import { ArrowLeft } from "lucide-react";
+import { Pager, Stamp } from "@/components/field-notes/Chrome";
 import { Signup } from "@/components/field-notes/Signup";
 import { notes } from "@/lib/notes";
+
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return notes.map((n) => ({ slug: n.slug }));
 }
@@ -40,28 +44,24 @@ export default async function Note({
     mainEntityOfPage: { "@type": "WebPage", "@id": "https://www.dawsonrussell.com/notes/" + slug },
     url: "https://www.dawsonrussell.com/notes/" + slug,
   };
+  const index = notes.indexOf(n);
+  const href = (step: number) => "/notes/" + notes[(index + step + notes.length) % notes.length].slug;
   return (
-    <div className="field-site">
-      <div className="fn-shell">
-        <Header />
-        <main className="article">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
-          <Link className="text-link" href="/notes">
-            ← All field notes
-          </Link>
-          <p className="eyebrow">{n.category} · Dawson Russell</p>
-          <h1>{n.title}</h1>
-          <p className="lede">{n.lede}</p>
-          {n.paragraphs.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
-          <section className="article-signup">
-            <h2>More notes from the work.</h2>
-            <Signup />
-          </section>
-        </main>
-        <Footer />
+    <article className="ticket reading">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
+      <div className="order label">
+        <Link href="/notes"><ArrowLeft aria-hidden="true" /> Field notes</Link>
+        <span>{n.category}</span>
       </div>
-    </div>
+      <h1>{n.title}</h1>
+      <p className="lede">{n.lede}</p>
+      {n.paragraphs.map((t) => <p key={t}>{t}</p>)}
+      <Pager prev={href(-1)} next={href(1)} kind="note" />
+      <section className="article-signup">
+        <h2>More notes from the work.</h2>
+        <Signup />
+      </section>
+      <Stamp />
+    </article>
   );
 }

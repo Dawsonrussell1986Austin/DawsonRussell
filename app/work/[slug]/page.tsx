@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import { Header, Footer } from "@/components/field-notes/Chrome";
-import { caseStudies, getCaseStudy } from "@/lib/work";
+import { Pager, Stamp } from "@/components/field-notes/Chrome";
+import { caseStudies, getCaseStudy, filmPoster } from "@/lib/work";
 import { CaseStudyHeroMux } from "@/components/CaseStudyHeroMux";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -40,31 +43,38 @@ export default async function WorkPage({
   const work = getCaseStudy(slug);
   if (!work) notFound();
 
+  const index = caseStudies.indexOf(work);
+  const total = caseStudies.length;
+  const number = (n: number) => String(n).padStart(2, "0");
+  const href = (step: number) => "/work/" + caseStudies[(index + step + total) % total].slug;
   return (
-    <div className="field-site">
-      <div className="fn-shell">
-        <Header />
-        <main className="article work-detail">
-          <Link className="text-link" href="/studio">← All films & work</Link>
-          <h1>{work.title}</h1>
-          <p className="work-meta">{work.client} · {work.year}{work.badge ? " · " + work.badge : ""}</p>
-          <p className="lede">{work.excerpt}</p>
-          {work.inProduction ? (
-            <p>Coming soon.</p>
-          ) : work.muxPlaybackId ? (
-            <div className="work-media">
-              <CaseStudyHeroMux playbackId={work.muxPlaybackId} poster={work.poster} />
-            </div>
-          ) : (
-            <div className="work-media">
-              <video controls playsInline preload="metadata" poster={work.poster}>
+    <article className={work.inProduction ? "upcoming" : "screening"}>
+      {!work.inProduction && (
+        <figure className="screen">
+          <div className="projector">
+            {work.muxPlaybackId ? (
+              <CaseStudyHeroMux playbackId={work.muxPlaybackId} title={work.title} poster={filmPoster(work)} />
+            ) : (
+              <video controls playsInline preload="metadata" poster={work.poster} aria-label={work.title}>
                 <source src={work.heroVideo} type="video/mp4" />
               </video>
-            </div>
-          )}
-        </main>
-        <Footer />
+            )}
+          </div>
+          <figcaption className="label"><span>{work.client}</span><span>{work.year}</span></figcaption>
+        </figure>
+      )}
+      <div className="ticket">
+        <div className="order label">
+          <span>Film {number(index + 1)} / {number(total)}</span>
+          <span>{work.client}{work.inProduction && " · " + work.year}</span>
+        </div>
+        <h1>{work.title}</h1>
+        {work.badge && <div className="label badge">{work.badge}</div>}
+        <p>{work.excerpt}</p>
+        <Link className="action" href="/studio">Film archive <ArrowRight aria-hidden="true" /></Link>
+        <Pager prev={href(-1)} next={href(1)} kind="film" />
+        <Stamp />
       </div>
-    </div>
+    </article>
   );
 }

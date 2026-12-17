@@ -6,6 +6,7 @@ export type CaseStudy = {
   role: string;
   heroVideo: string;
   poster: string;
+  posterTime?: number;
   excerpt: string;
   /** Mux playback ID — if set, used in the work grid instead of heroVideo. */
   muxPlaybackId?: string;
@@ -20,6 +21,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'rego-brix',
+    posterTime: 5,
     title: 'Live on it with Rego-Brix.',
     client: 'Boxabl',
     year: 2026,
@@ -33,6 +35,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'ufo',
+    posterTime: 1,
     title: 'UFO',
     client: 'Boxabl',
     year: 2026,
@@ -46,6 +49,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'soccer-com',
+    posterTime: 12,
     title: 'World Cup Soccer Ad',
     client: 'Spec project',
     year: 2026,
@@ -59,6 +63,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'housing-market',
+    posterTime: 3,
     title: 'The Housing Market is F*****',
     client: 'Boxabl',
     year: 2025,
@@ -72,6 +77,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'whataburger',
+    posterTime: 8,
     title: 'After A Rough Night',
     client: 'Whataburger',
     year: 2026,
@@ -109,4 +115,10 @@ export function getNextCaseStudy(slug: string) {
   const idx = caseStudies.findIndex((c) => c.slug === slug);
   if (idx === -1) return null;
   return caseStudies[(idx + 1) % caseStudies.length];
+}
+
+// Use the same frame in the film archive and the full-size player.
+export function filmPoster(film: CaseStudy, width = 1280) {
+  if (film.poster || !film.muxPlaybackId || film.inProduction) return film.poster;
+  return `https://image.mux.com/${film.muxPlaybackId}/thumbnail.webp?time=${film.posterTime ?? 3}&width=${width}`;
 }

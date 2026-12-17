@@ -1,6 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { Header, Footer } from '@/components/field-notes/Chrome';
 import './globals.css';
+import './field-notes.css';
+
+export const viewport: Viewport = { themeColor: '#301909', viewportFit: 'cover' };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.dawsonrussell.com'),
@@ -30,7 +34,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/headshot.jpg', type: 'image/jpeg' },
+      { url: '/hub-v1/assets/mark.svg', type: 'image/svg+xml' },
     ],
     apple: '/headshot.jpg',
   },
@@ -44,29 +48,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" href="/hub-v1/assets/dm-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/hub-v1/assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        {children}
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         <Script src="/measure.js" strategy="afterInteractive" />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-V2FH4YZNRJ"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-V2FH4YZNRJ');
+          `}
+        </Script>
       </body>
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-V2FH4YZNRJ"
-        strategy="afterInteractive"
-      />
-      <Script id="gtag-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-V2FH4YZNRJ');
-        `}
-      </Script>
     </html>
   );
 }
