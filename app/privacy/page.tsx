@@ -28,6 +28,22 @@ export default function Privacy() {
             information needed to provide their services.
           </p>
           <p>
+            To see which pages people use, I measure visits, time active on the page,
+            scrolling and actions such as link clicks or video plays. The site stores
+            a random browser ID that rotates each day and a visit ID that resets after
+            30 minutes of inactivity. My analytics service at makestuffwithai.com
+            records the site, public page path, referring domain or campaign source,
+            and these activity signals. It leaves out form answers and email
+            addresses. Raw traffic records expire after about 90 days.
+          </p>
+          <p>
+            This measurement respects Do Not Track and Global Privacy Control. You can
+            also switch it off for this site on this browser.
+          </p>
+          <button className="text-link" data-analytics-toggle="" type="button">
+            Audience measurement preferences
+          </button>
+          <p>
             Questions about your subscription or personal information? Contact{" "}
             <a className="text-link" href="mailto:dawson@dawsonrussell.com">
               dawson@dawsonrussell.com

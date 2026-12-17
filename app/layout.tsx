@@ -51,7 +51,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script src="/measure.js" strategy="afterInteractive" />
+      </body>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-V2FH4YZNRJ"
         strategy="afterInteractive"
