@@ -188,6 +188,9 @@ button:disabled { cursor: default; }
   padding: 12px 0;
 }
 .films a { grid-template-columns: 1.4em 19% minmax(0, 1fr) auto; }
+.sites a { grid-template-columns: 36% minmax(0, 1fr) auto; padding-block: 14px; }
+.sites .credit { text-wrap: pretty; }
+.ticket .listings + p.credit { font-size: 14px; }
 .notes a { grid-template-columns: 1.4em minmax(0, 1fr) auto; padding-block: 1.4rem; }
 .notes .number { align-self: start; margin-top: 4px; }
 .frame, .soon-thumb {
@@ -281,6 +284,7 @@ button.text-link { min-height: 44px; text-align: left; font-weight: 650; }
   .order a { gap: 4px; flex: none; }
   .order a svg { width: 17px; }
   .films a { grid-template-columns: 24% minmax(0, 1fr) auto; }
+  .sites a { grid-template-columns: 38% minmax(0, 1fr) auto; }
   .notes a { grid-template-columns: minmax(0, 1fr) auto; }
   .notes .number, .films .number { display: none; }
   .listings h2 { font-size: clamp(23px, 6vw, 29px); }
